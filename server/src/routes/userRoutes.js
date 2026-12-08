@@ -51,5 +51,7 @@ router.post('/block', profileLimiter, blockUser);
 router.post('/unblock', profileLimiter, unblockUser);
 router.post('/report', profileLimiter, reportUser);
 router.get('/map/nearby', scanLimiter, getMapNearbyUsers);
+router.get('/stats', getProfileStats);
+router.post('/:id/view', incrementProfileView);
 
 export default router;

@@ -496,6 +496,45 @@ export const passUser = asyncHandler(async (req, res) => {
   res.json({ message: 'Passed' });
 });
 
+export const incrementProfileView = asyncHandler(async (req, res) => {
+  const viewerId = req.user._id;
+  const viewedId = req.params.id;
+  if (viewerId.equals(viewedId)) return res.json({ profileViews: 0 });
+  
+  // Increment view count and update last view time
+  const user = await User.findByIdAndUpdate(
+    viewedId,
+    { $inc: { profileViews: 1 }, $set: { lastProfileView: new Date() } },
+    { new: true }
+  );
+  res.json({ profileViews: user.profileViews });
+});
+
+export const getProfileStats = asyncHandler(async (req, res) => {
+  const userId = req.user._id;
+  
+  // Get connection count
+  const connections = await Connection.find({
+    $or: [{ sender: userId }, { receiver: userId }],
+    status: 'accepted',
+  });
+  const connectedCount = connections.length;
+  
+  // Get unread messages count
+  const messages = await Message.find({ receiver: userId, read: false });
+  const unreadMessagesCount = messages.length;
+  
+  // Get recent activity (last 5 connections or passes)
+  const recentActivity = [];
+  
+  res.json({
+    connectedCount,
+    unreadMessagesCount,
+    profileViews: user.profileViews || 0,
+    recentActivity,
+  });
+});
+
 export const rewindLastPass = asyncHandler(async (req, res) => {
   const user = await User.findById(req.user._id);
   if (!user || !user.passedUsers?.length) {

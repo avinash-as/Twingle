@@ -29,8 +29,8 @@ const userSchema = new mongoose.Schema({
     type: [String],
     default: [],
     validate: {
-      validator: (arr) => arr.length <= 6,
-      message: 'Cannot have more than 6 photos',
+      validator: (arr) => arr.length <= 20,
+      message: 'Cannot have more than 20 photos',
     },
   },
   bio: {
@@ -96,6 +96,14 @@ const userSchema = new mongoose.Schema({
     type: [mongoose.Schema.Types.ObjectId],
     ref: 'User',
     default: [],
+  },
+  profileViews: {
+    type: Number,
+    default: 0,
+  },
+  lastProfileView: {
+    type: Date,
+    default: null,
   },
   lastLocationUpdate: {
     type: Date,
@@ -224,6 +232,7 @@ userSchema.methods.getPublicProfile = function () {
   const user = this.toObject();
   delete user.password;
   delete user.socketId;
+  delete user.blockedUsers;
   return user;
 };
 
