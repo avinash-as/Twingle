@@ -425,13 +425,9 @@ export default function ProfilePage() {
               <Avatar src={user?.avatar} name={user?.name} size="2xl" />
               <h3 className="text-xl font-bold text-white mt-4">{user?.name}</h3>
               <p className="text-neutral-500 mb-6">Scan to add me on Twingle</p>
-              <QRCode
-                value={`https://twingle.app/profile/${user?._id}`}
-                size={128}
-                bgColor="transparent"
-                fgColor="primary-500"
-              />
-              <p className="text-xs text-neutral-500 mt-4">Share this QR code or copy your profile link</p>
+              <QrCode className="w-8 h-8 mb-2" />
+              <p className="text-xs text-neutral-500 mt-2">Scan to add me on Twingle</p>
+              <p className="text-xs text-neutral-500 mt-1">Profile link copied to clipboard</p>
             </Card>
           </div>
         )}
