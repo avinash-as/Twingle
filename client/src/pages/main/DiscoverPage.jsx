@@ -118,9 +118,9 @@ export default function DiscoverPage() {
     }, 250);
   };
 
-  if (loading) {
+if (loading) {
     return (
-      <div className="flex-1 flex items-center justify-center bg-[#08090A]">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#08090A]">
         <LoadingSpinner size="lg" />
       </div>
     );
@@ -206,8 +206,8 @@ export default function DiscoverPage() {
               className="absolute w-full max-w-sm"
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ x: direction * 300, opacity: 0, rotate: direction * 15 }}
-              transition={{ duration: 0.25 }}
+              exit={{ x: 0, opacity: 0 }}
+              transition={{ duration: 0.15 }}
               drag="x"
               dragConstraints={{ left: 0, right: 0 }}
               onDragEnd={(e, info) => {
@@ -263,6 +263,11 @@ export default function DiscoverPage() {
                 </div>
               </Card>
             </motion.div>
+          )}
+          {(!current || index >= users.length) && (
+            <div className="absolute inset-0 flex items-center justify-center bg-[#08090A] text-white text-sm">
+              No more profiles
+            </div>
           )}
         </AnimatePresence>
       </div>
