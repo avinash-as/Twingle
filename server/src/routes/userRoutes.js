@@ -17,6 +17,8 @@ import {
   updateGhostMode,
   getLocationPrivacy,
   getMapNearbyUsers,
+  getProfileStats,
+  incrementProfileView,
 } from '../controllers/userController.js';
 import { protect } from '../middleware/auth.js';
 import { validate } from '../middleware/validation.js';
