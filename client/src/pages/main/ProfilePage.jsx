@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Camera, MapPin, Calendar, Bell, Shield, Moon, LogOut, Edit, QrCode, Share2, X, Wifi, Clock, Bell as BellIcon, CheckCircle, Image as ImageIcon, RefreshCw, Grid, Trash, Check as CheckIcon, BarChart3 } from 'lucide-react';
+import { Camera, MapPin, Calendar, Bell, Shield, Moon, LogOut, Edit, QrCode, Share2, X, Wifi, Clock, Bell as BellIcon, CheckCircle, Image as ImageIcon, RefreshCw, Grid, Trash, Check as CheckIcon, Copy, BarChart3 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import Avatar from '../../components/ui/Avatar';
 import Badge from '../../components/ui/Badge';
