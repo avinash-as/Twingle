@@ -377,7 +377,7 @@ export default function ProfilePage() {
       {/* Verification & badges */}
       <Card className="p-6 space-y-4">
         <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5" />
+          <CheckIcon className="w-5 h-5" />
           Verification
         </h3>
         {user?.isVerified ? (
