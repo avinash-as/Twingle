@@ -22,7 +22,9 @@ export function SocketProvider({ children }) {
       return;
     }
 
-    const socketUrl = (import.meta.env.VITE_API_URL || '').trim().replace('/api', '').trim();
+    // Use VITE_API_URL if set, otherwise try to use the same origin
+    // Fallback to current hostname for development, or set VITE_API_URL in production
+    const socketUrl = (import.meta.env.VITE_API_URL || window.location.origin).trim().replace('/api', '').trim();
     const newSocket = io(socketUrl, {
       path: '/socket.io',
       auth: { token: localStorage.getItem('token') },
