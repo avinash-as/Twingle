@@ -80,7 +80,7 @@ function App() {
   return (
     <>
       {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
-      <Suspense fallback={<div className="flex-1 flex items-center justify-center bg-[#08090A]"><LoadingSpinner size="lg" /></div>}>
+      <Suspense fallback={<div className="min-h-screen w-full bg-[#08090A] flex items-center justify-center"><LoadingSpinner size="lg" /></div>}>
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />

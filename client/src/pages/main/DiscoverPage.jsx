@@ -142,7 +142,7 @@ if (loading) {
   }
 
   return (
-    <div className="flex-1 flex flex-col bg-[#08090A] overflow-hidden h-screen">
+    <div className="min-h-screen flex flex-col bg-[#08090A] overflow-hidden h-screen">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3">
         <h1 className="text-xl font-bold text-white">Discover</h1>
