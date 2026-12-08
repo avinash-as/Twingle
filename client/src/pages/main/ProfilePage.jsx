@@ -274,7 +274,7 @@ export default function ProfilePage() {
               
               {/* Drag-and-drop upload area */}
               <div className="border-2 border-dashed border-neutral-600 rounded-xl p-12 mb-8 cursor-pointer hover:border-primary-500 transition-colors">
-                <DragVertical className="w-8 h-8 mx-auto text-neutral-500" />
+                <Camera className="w-8 h-8 mx-auto text-neutral-500" />
                 <p className="text-center text-neutral-400 mb-2">Drag & drop images here</p>
                 <p className="text-center text-neutral-500 text-sm">or click to upload</p>
                 <input
