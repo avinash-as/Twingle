@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 export default function SplashScreen({ onFinish }) {
   const [fading, setFading] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
     const t1 = setTimeout(() => setFading(true), 3000);
@@ -12,6 +13,31 @@ export default function SplashScreen({ onFinish }) {
     };
   }, [onFinish]);
 
+  // Wait for video to be ready to play
+  useEffect(() => {
+    const video = document.querySelector('video');
+    if (video) {
+      const handleCanPlay = () => {
+        setVideoReady(true);
+        video.removeEventListener('canplay', handleCanPlay);
+      };
+      video.addEventListener('canplay', handleCanPlay);
+    }
+  }, []);
+  
+  useEffect(() => {
+    const handleClick = () => {
+      // User interaction enables autoplay
+      const video = document.querySelector('video');
+      if (video && !video.played.length) {
+        video.play().catch(() => console.log('Autoplay prevented'));
+      }
+      document.removeEventListener('click', handleClick);
+    };
+    document.addEventListener('click', handleClick);
+    return () => document.removeEventListener('click', handleClick);
+  }, []);
+
   return (
     <div
       className={`fixed inset-0 z-50 bg-[#08090A] transition-opacity duration-500 ${fading ? 'opacity-0' : 'opacity-100'} pointer-events-none`}
@@ -21,6 +47,7 @@ export default function SplashScreen({ onFinish }) {
         autoPlay
         muted
         loop
+        playsInline
         className="fixed inset-0 w-full h-full object-cover z-10"
         src="/icons/logo_intro_10s_silent.mp4"
       />
