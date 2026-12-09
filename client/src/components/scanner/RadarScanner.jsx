@@ -77,7 +77,8 @@ const RadarScanner = ({ scanning, nearbyUsers, scanCount, scanProgress = 0, onUs
       
       const cx = width / 2;
       const cy = height / 2;
-      const maxR = Math.min(width, height) / 2 - 25;
+      const minDim = Math.min(width, height);
+      const maxR = minDim > 50 ? Math.min(minDim, height) / 2 - 25 : 10;
       
       canvasSizeRef.current = { width, height, cx, cy, maxR };
     };
