@@ -11,7 +11,7 @@ export default function SplashScreen({ onFinish }) {
       clearTimeout(t1);
       clearTimeout(t2);
     };
-  }, [onFinish]);
+  }, []);
 
   return (
     <div
