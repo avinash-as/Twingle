@@ -2,41 +2,16 @@ import { useEffect, useState } from 'react';
 
 export default function SplashScreen({ onFinish }) {
   const [fading, setFading] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
 
+  // 4-second video: 1s fade-in, 4s video, then app opens
   useEffect(() => {
-    const t1 = setTimeout(() => setFading(true), 3000);
-    const t2 = setTimeout(() => onFinish && onFinish(), 10000);
+    const t1 = setTimeout(() => setFading(true), 1000);
+    const t2 = setTimeout(() => onFinish && onFinish(), 4000);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
     };
   }, [onFinish]);
-
-  // Wait for video to be ready to play
-  useEffect(() => {
-    const video = document.querySelector('video');
-    if (video) {
-      const handleCanPlay = () => {
-        setVideoReady(true);
-        video.removeEventListener('canplay', handleCanPlay);
-      };
-      video.addEventListener('canplay', handleCanPlay);
-    }
-  }, []);
-  
-  useEffect(() => {
-    const handleClick = () => {
-      // User interaction enables autoplay
-      const video = document.querySelector('video');
-      if (video && !video.played.length) {
-        video.play().catch(() => console.log('Autoplay prevented'));
-      }
-      document.removeEventListener('click', handleClick);
-    };
-    document.addEventListener('click', handleClick);
-    return () => document.removeEventListener('click', handleClick);
-  }, []);
 
   return (
     <div
@@ -49,7 +24,7 @@ export default function SplashScreen({ onFinish }) {
         loop
         playsInline
         className="fixed inset-0 w-full h-full object-cover z-10"
-        src="/icons/logo_intro_10s_silent.mp4"
+        src="/icons/logo_intro_4s_silent.mp4"
       />
       {/* Content overlay on top of video */}
       <div className={`fixed inset-0 z-20 flex flex-col items-center justify-center transition-opacity duration-500 ${fading ? 'opacity-0' : 'opacity-100'} pointer-events-auto`}>
