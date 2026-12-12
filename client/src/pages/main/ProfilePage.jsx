@@ -288,7 +288,7 @@ export default function ProfilePage() {
                       if (files.length > 0) {
                         const fd = new FormData();
                         files.forEach((file) => fd.append('photos', file));
-                        uploadPhotos(fd);
+                        handlePhotoUpload(fd);
                       }
                     }
                   }}
