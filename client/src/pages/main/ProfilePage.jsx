@@ -345,10 +345,26 @@ export default function ProfilePage() {
             Edit
           </Button>
         </div>
-        {user?.bio ? (
-          <p className="text-neutral-300">{user.bio}</p>
+        {editing ? (
+          <div className="space-y-3">
+            <Input
+              placeholder="Tell people about yourself..."
+              value={formData.bio}
+              onChange={(e) => setFormData((p) => ({ ...p, bio: e.target.value }))}
+              className="w-full bg-neutral-800 border border-neutral-600 rounded-lg p-3 text-white focus:outline-none focus:border-primary-500"
+            />
+            <div className="flex gap-3">
+              <Button variant="outline" onClick={() => setEditing(false)}>Cancel</Button>
+              <Button variant="primary" onClick={handleSave} disabled={saving}>
+                {saving ? 'Saving...' : 'Save'}
+              </Button>
+            </div>
+          </div>
         ) : (
-          <p className="text-neutral-500 italic">No bio yet. Tap edit to add one.</p>
+          <>
+            <p className="text-neutral-300">{user.bio}</p>
+            <p className="text-neutral-500 italic">No bio yet. Tap edit to add one.</p>
+          </>
         )}
       </Card>
 
